@@ -61,6 +61,10 @@ android.gradle_dependencies =
 # Enable AndroidX
 android.enable_androidx = True
 
+# SDK and NDK paths (auto-detected by buildozer on GitHub Actions)
+# android.sdk_path =
+# android.ndk_path =
+
 [buildozer]
 # Buildozer log level (0 = error, 1 = info, 2 = debug)
 log_level = 2
