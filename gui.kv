@@ -1,0 +1,132 @@
+#:kivy 1.0.9
+
+# UI Definition for Droid Tor ZLibrary
+
+FloatLayout:
+    orientation: 'horizontal'
+
+    # Panel lateral izquierdo - Controles
+    BoxLayout:
+        size_hint: 0.2, 1
+        padding: 10
+        spacing: 10
+
+        Label:
+            text: "CONFIGURACIÓN"
+            font_size: 18
+            bold: True
+            size_hint_y: 0.15
+
+        BoxLayout:
+            size_hint_y: 0.35
+            spacing: 5
+
+            Label:
+                text: "Proxy SOCKS5:"
+                halign: 'right'
+                font_size: 14
+
+            TextInput:
+                id: socks_proxy
+                text: "127.0.0.1:9050"
+                multiline: False
+
+            Button:
+                text: "Iniciar Tor"
+                size_hint_x: 0.5
+                on_press: root.start_tor()
+
+        BoxLayout:
+            size_hint_y: 0.35
+            spacing: 5
+
+            Label:
+                text: "API Key IA:"
+                halign: 'right'
+                font_size: 14
+
+            TextInput:
+                id: ai_key_input
+                password: True
+                multiline: False
+
+            Button:
+                text: "Guardar Key"
+                size_hint_x: 0.5
+                on_press: root.save_ai_key()
+
+    # Panel central - Área de contenido
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 10
+        spacing: 10
+
+        Label:
+            text: "BÚSQUEDA EN ZLIBRARY"
+            font_size: 20
+            bold: True
+            size_hint_y: 0.1
+
+        BoxLayout:
+            size_hint_y: 0.2
+            spacing: 5
+
+            TextInput:
+                id: search_query
+                hint_text: "Título, autor o tema..."
+                multiline: False
+
+            Button:
+                text: "Buscar"
+                on_press: root.search_content()
+
+        BoxLayout:
+            size_hint_y: 0.7
+            spacing: 5
+            canvas:
+                Color:
+                    rgba: 0.9, 0.9, 0.9, 1
+                Rectangle:
+                    pos: self.center_x - 200, self.top - 150
+                    size: 400, 100
+
+            Label:
+                id: search_results
+                text: "Ingrese una búsqueda arriba"
+                halign: 'center'
+                size_mode: 'fit'
+                text_size: self.size
+
+    # Panel derecho - Info IA
+    BoxLayout:
+        size_hint: 0.3, 1
+        padding: 10
+        spacing: 10
+
+        Label:
+            text: "INTELIGENCIA ARTIFICIAL"
+            font_size: 18
+            bold: True
+            size_hint_y: 0.1
+
+        BoxLayout:
+            size_hint_y: 0.7
+            spacing: 5
+            canvas:
+                Color:
+                    rgba: 0.95, 0.95, 0.95, 1
+                Rectangle:
+                    pos: self.x, self.top - 200
+                    size: self.width, 150
+
+            Label:
+                id: ai_output
+                text: "Presione 'Guardar Key' y luego 'Analizar'"
+                halign: 'left'
+                text_size: self.width - 20, None
+                markup: True
+
+        Button:
+            text: "Analizar Texto"
+            size_hint_x: 0.5
+            on_press: root.analyze_ai()
