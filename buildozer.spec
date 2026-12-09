@@ -35,7 +35,7 @@ android.api = 33
 android.ndk_api = 21
 
 # Build tools version
-android.build_tools_version = 34.0.0
+android.build_tools_version = 33.0.2
 
 # Arch to build for
 android.archs = arm64-v8a,armeabi-v7a
