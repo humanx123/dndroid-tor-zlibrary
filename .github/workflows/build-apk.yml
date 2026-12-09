@@ -59,9 +59,25 @@ jobs:
         python -m pip install --upgrade pip
         pip install buildozer cython virtualenv
 
-    - name: Build APK with Buildozer
+    - name: Clear existing Android SDK
       run: |
-        yes | buildozer android debug
+        rm -rf ~/.buildozer/android/platform/android-sdk 2>/dev/null || true
+        unset ANDROID_SDK_ROOT
+        unset ANDROID_HOME
+
+    - name: Build APK with Buildozer
+      env:
+        ANDROID_SDK_ROOT: ""
+        ANDROID_HOME: ""
+      run: |
+        yes | buildozer android debug 2>&1 | tee build.log || true
+        if [ -f bin/*.apk ]; then
+          echo "APK built successfully"
+        else
+          echo "Build failed, checking logs..."
+          tail -100 build.log
+          exit 1
+        fi
 
     - name: Upload APK artifact
       uses: actions/upload-artifact@v4
